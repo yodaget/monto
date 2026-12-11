@@ -1,0 +1,497 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Monto Basketball</title>
+<meta name="claude:search" content="Team site for the Monto basketball team with a player roster and the game schedule. Painted-court blue look with jersey-style type.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;900&display=swap">
+<style>
+/* Layout: painted half-court hero on top, then five stacked sections. Editors get an Edit site switch that reveals add/edit buttons everywhere. */
+:root{
+  --bg:#EDF1FA; --surface:#FFFFFF; --ink:#0C1B45; --muted:#51618A; --rule:#D3DBEE;
+  --court:#1B4FD8; --court-deep:#0F2F8F; --key:#2D63F0; --on-court:#FFFFFF;
+  --ball:#F26A1B; --on-ball:#0C1B45;
+  --win:#0E7A4B; --loss:#B42318; --tint:#E3EAFB;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#09122E; --surface:#101D47; --ink:#E8EEFF; --muted:#9DB0E3; --rule:#22336E;
+  --court:#2147B8; --court-deep:#0A1B57; --key:#2F5BDB; --win:#4FD08F; --loss:#FF8A7D; --tint:#17275C; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#09122E; --surface:#101D47; --ink:#E8EEFF; --muted:#9DB0E3; --rule:#22336E;
+  --court:#2147B8; --court-deep:#0A1B57; --key:#2F5BDB; --win:#4FD08F; --loss:#FF8A7D; --tint:#17275C; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--court-deep)}
+body.lock{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2rem,6vw,2.8rem);font-weight:900;color:var(--court)}
+:root[data-theme="dark"] h2{color:#9DB8FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:#9DB8FF}}
+p{margin:0}
+.btn{font:600 .95rem var(--body);border-radius:8px;border:2px solid transparent;padding:.6rem 1rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.primary{background:var(--ball);color:var(--on-ball)}
+.btn.ghost{background:transparent;border-color:var(--rule);color:var(--ink)}
+.btn.light{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn.danger{background:transparent;border-color:var(--loss);color:var(--loss)}
+.btn.small{min-height:36px;padding:.3rem .75rem;font-size:.85rem}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--court-deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;font:900 1.6rem var(--display);letter-spacing:.06em;color:#fff;text-decoration:none}
+nav{display:flex;gap:2px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem .7rem;border-radius:6px;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.14)}
+.editswitch{flex:none;font:600 .85rem var(--body);border-radius:999px;padding:.45rem .9rem;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:40px}
+.editswitch[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:var(--on-ball)}
+.editbar{background:var(--ball);color:var(--on-ball);font-weight:600;font-size:.9rem}
+.editbar .wrap{padding-block:.45rem}
+
+/* hero */
+.hero{position:relative;background:var(--court);color:var(--on-court);overflow:hidden}
+.hero svg.court{position:absolute;right:-6%;top:0;height:100%;width:70%;min-width:420px;opacity:.9}
+.hero .wrap{position:relative;padding-block:3rem 3.2rem;display:grid;gap:1.6rem}
+.hero h1{font-size:clamp(4rem,17vw,9rem);font-weight:900;color:#fff}
+.hero .tag{font-size:1.15rem;max-width:30ch}
+.nextcard{background:var(--surface);color:var(--ink);border-radius:10px;padding:1rem 1.1rem;max-width:380px;display:grid;gap:.35rem;border-left:8px solid var(--ball)}
+.kicker{font:700 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nextcard .vs{font:900 1.9rem/1 var(--display);text-transform:uppercase}
+.nextcard .when{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* sections */
+section.block{padding-block:3rem 1rem;scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.6rem 1rem;margin-bottom:1.1rem}
+.shead p{color:var(--muted);flex-basis:100%}
+.empty{border:2px dashed var(--rule);border-radius:10px;padding:1.4rem;color:var(--muted);display:grid;gap:.7rem;justify-items:start}
+
+/* last game */
+.last{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;display:grid;gap:.6rem;margin-top:2rem}
+.score{font:900 clamp(1.8rem,6vw,2.6rem)/1 var(--display);text-transform:uppercase}
+.score span.dim{color:var(--muted)}
+.potm-line{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font:700 .8rem var(--body);padding:.2rem .6rem;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.badge.w{color:var(--win)} .badge.l{color:var(--loss)} .badge.t,.badge.u{color:var(--muted)}
+.chip{font:900 1.1rem var(--display);background:var(--court);color:#fff;border-radius:6px;padding:.05rem .5rem;min-width:2.2rem;text-align:center}
+
+/* players */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.9rem;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:.15rem;min-width:0}
+.card:hover{border-color:var(--court)}
+.card .num{font:900 3.6rem/.9 var(--display);color:var(--court)}
+:root[data-theme="dark"] .card .num{color:#9DB8FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card .num{color:#9DB8FF}}
+.card .nm{font-weight:600;overflow-wrap:anywhere}
+.card .ps{color:var(--muted);font-size:.9rem}
+
+/* schedule */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 .75rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+tr.next td{background:var(--tint)}
+td.d{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+td .sub{color:var(--muted);font-size:.88rem}
+
+.games{display:grid;gap:10px}
+.game{display:grid;grid-template-columns:minmax(110px,150px) 1fr auto auto;grid-template-areas:"d m r b";gap:.5rem 1rem;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.8rem 1rem}
+.game.next{border:2px solid var(--ball)}
+.game>*{min-width:0}
+.gdate{grid-area:d}.gmain{grid-area:m}.gres{grid-area:r}.gbtn{grid-area:b}
+.gdate,.gmain{display:grid;gap:.1rem}
+.game .sub{color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.game{grid-template-columns:1fr auto;grid-template-areas:"d r" "m m" "b b"}.gres{justify-self:end}.gbtn{justify-content:center;width:100%}}
+/* potm */
+.feature{display:grid;grid-template-columns:auto 1fr;gap:1rem 1.4rem;align-items:center;background:var(--court);color:#fff;border-radius:12px;padding:1.3rem 1.5rem}
+.feature .big{font:900 clamp(5rem,20vw,8rem)/.85 var(--display);color:#fff}
+.feature h3{font-size:clamp(2rem,7vw,3rem);font-weight:900}
+.feature .kicker{color:#CFE0FF}
+.feature p.note{margin-top:.5rem;max-width:46ch}
+.feature .body{min-width:0}
+
+/* voting */
+.ballot{display:grid;gap:8px}
+.vote{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;background:var(--surface);border:2px solid var(--rule);border-radius:10px;padding:.7rem .9rem;cursor:pointer;font:inherit;color:inherit;text-align:left;overflow:hidden;min-height:56px}
+.vote .fill{position:absolute;inset:0 auto 0 0;background:var(--tint);z-index:0}
+.vote>*{position:relative;z-index:1;min-width:0}
+.vote[aria-pressed="true"]{border-color:var(--ball)}
+.vote .nm{font-weight:600;overflow-wrap:anywhere}
+.vote .ct{font:900 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.vote .mine{font:700 .75rem var(--body);color:var(--on-ball);background:var(--ball);border-radius:999px;padding:.1rem .5rem;margin-left:.4rem;white-space:nowrap}
+.note-line{color:var(--muted);margin-top:.8rem;min-height:1.5em}
+footer{padding-block:3rem 2rem;color:var(--muted);font-size:.9rem}
+
+/* sheet */
+#overlay{position:fixed;inset:0;z-index:50;background:rgba(6,14,40,.65);display:flex;align-items:flex-end;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+@media (min-width:640px){#overlay{align-items:center}}
+.sheet-card{background:var(--surface);color:var(--ink);border-radius:14px;width:100%;max-width:480px;max-height:100%;overflow:auto;padding:1.2rem}
+.sheet-card h3{font-size:2.2rem;font-weight:900;color:var(--court);margin-bottom:.8rem}
+:root[data-theme="dark"] .sheet-card h3{color:#9DB8FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sheet-card h3{color:#9DB8FF}}
+.detail .bignum{font:900 6rem/.85 var(--display);color:var(--court)}
+.detail .meta{color:var(--muted);margin:.4rem 0 .8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.actions .spacer{flex:1}
+.form{display:grid;gap:.8rem}
+.field{display:grid;gap:.25rem}
+.field label{font-weight:600;font-size:.9rem}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:8px;padding:.55rem .65rem;min-height:44px;width:100%}
+.hint{color:var(--muted);font-size:.82rem}
+.err{color:var(--loss);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+</style><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Monto home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#F26A1B"/><path d="M12 1.5v21M1.5 12h21M4 4.5c4 3 4 12 0 15M20 4.5c-4 3-4 12 0 15" fill="none" stroke="#0C1B45" stroke-width="1.3"/></svg>
+      MONTO
+    </a>
+    <nav aria-label="Sections">
+      <a href="#players">Players</a><a href="#schedule">Schedule</a>
+    </nav>
+    <button class="editswitch" id="editswitch" type="button" aria-pressed="false" hidden>Edit site</button>
+  </div>
+  <div class="editbar" id="editbar" hidden><div class="wrap">Editing is on. Changes save right away and show for everyone.</div></div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <svg class="court" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="140" y="10" width="120" height="130" fill="var(--key)"/>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85">
+        <rect x="10" y="10" width="380" height="280"/>
+        <rect x="140" y="10" width="120" height="130"/>
+        <circle cx="200" cy="140" r="40"/>
+        <path d="M40 10V70A170 170 0 0 0 360 70V10"/>
+        <path d="M175 28H225"/>
+      </g>
+      <circle cx="200" cy="38" r="9" fill="none" stroke="#F26A1B" stroke-width="4"/>
+    </svg>
+    <div class="wrap">
+      <h1>Monto<br>Ball</h1>
+      <p class="tag">Fast breaks, loud gyms, and a team that plays for each other.</p>
+      <div id="nextgame" class="nextcard"><span class="kicker">Next game</span><span>Loading schedule…</span></div>
+      <div class="cta"><a class="btn primary" href="#players">Meet the players</a></div>
+    </div>
+  </div>
+  <div class="wrap"><div id="lastgame"></div></div>
+</main>
+
+<div class="wrap">
+  <section class="block" id="players">
+    <div class="shead"><h2>Players</h2><div id="playeractions"></div><p>Tap a player to see their info.</p></div>
+    <div id="playerlist" class="grid"><p class="hint">Loading roster…</p></div>
+  </section>
+
+  <section class="block" id="schedule">
+    <div class="shead"><h2>Schedule</h2><div id="gameactions"></div><p>Games and results for the season.</p></div>
+    <div id="schedbody"><p class="hint">Loading schedule…</p></div>
+  </section>
+
+  <section class="block" id="potm" hidden>
+    <div class="shead"><h2>Player of the month</h2><div id="potmactions"></div></div>
+    <div id="potmbody"></div>
+  </section>
+
+  <section class="block" id="voting" hidden>
+    <div class="shead"><h2>Voting</h2><div id="voteactions"></div><p>Pick the player who stood out this month. You get one vote and can change it any time before the month ends.</p></div>
+    <div id="ballot" class="ballot"></div>
+    <p class="note-line" id="votenote" role="status"></p>
+  </section>
+
+  <footer>© 2026 Monto Basketball <span id="status"></span></footer>
+</div>
+
+<div id="overlay" hidden></div>
+
+<script>
+(function(){var D={"players": [{"id": "4edppis7jxiu3lo6rx1w", "data": {"bio": "", "height": "", "name": "ABESELOM", "num": "12", "pos": "SG"}}, {"id": "5zwevda570q7dz1wqks9", "data": {"bio": "", "height": "", "name": "NATHAN.A", "num": "1", "pos": "SG"}}, {"id": "9ug506f0iprqzvo6sbdr", "data": {"bio": "", "height": "", "name": "YADEL.A", "num": "99", "pos": "SF"}}, {"id": "b6xxe81ag4pri4yra7t4", "data": {"bio": "", "height": "", "name": "NAHOM.G", "num": "00", "pos": "SG"}}, {"id": "b7wr0ixfx432v1zn0new", "data": {"bio": "", "height": "5'8", "name": "NATI.M", "num": "30", "pos": "PG &SG"}}, {"id": "cx59hsgnyrz4nxewrwd1", "data": {"bio": "", "height": "", "name": "ARON", "num": "10", "pos": ""}}, {"id": "f97t31bv6qqg65eaek0k", "data": {"bio": "", "height": "5'8", "name": "YOD.B", "num": "11", "pos": "PG &SG"}}, {"id": "i423kwrw642326fqpovl", "data": {"bio": "", "height": "", "name": "SOLOMON", "num": "24", "pos": "PG"}}, {"id": "j2hqg71ljwdc6qgsh3jj", "data": {"bio": "", "height": "", "name": "ISRAEL", "num": "23", "pos": ""}}, {"id": "o8icfamgvwrqrbw1c82m", "data": {"bio": "", "height": "", "name": "MAKBEL.A", "num": "21", "pos": "SG"}}, {"id": "syipxjeijc53hswso6rc", "data": {"bio": "", "height": "", "name": "AKIYA.B", "num": "4", "pos": "SG"}}, {"id": "tpzsgmh3k64o519b6sl4", "data": {"bio": "", "height": "", "name": "EYOSIAS", "num": "35", "pos": "C"}}], "games": [{"id": "g-riverside-dec20", "data": {"date": "2026-12-20", "opponent": "Riverside", "potm": "", "them": null, "time": "18:00", "us": null, "where": "Monto Community Gym"}}, {"id": "ppq65mvr22a1ojnmx056", "data": {"date": "2026-12-16", "opponent": "LEMLEM", "potm": "", "them": null, "time": "", "us": null, "where": "CLELEM COURT"}}]};
+function snap(id,data){return {id:id,exists:true,data:function(){return data},metadata:{fromCache:false,hasPendingWrites:false}}}
+function col(name){var items=D[name]||[];return {onSnapshot:function(n){n({docs:items.map(function(x){return snap(x.id,x.data)}),size:items.length,empty:!items.length,metadata:{fromCache:false}});return function(){}}}}
+function doc(p){var parts=p.split("/");return {onSnapshot:function(n){n({id:parts[1],exists:false,data:function(){},metadata:{fromCache:false}});return function(){}}}}
+window.claude={use:function(n){
+ if(n==="db")return Promise.resolve({collection:col,doc:doc});
+ if(n==="user")return Promise.resolve({id:function(){return Promise.resolve(null)},canEdit:function(){return Promise.resolve(false)}});
+ return Promise.resolve(null)}};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var state={players:[],games:[],settings:{},votes:[],uid:null,canEdit:false,edit:false,db:null,err:"",
+  loaded:{players:false,games:false,settings:false,votes:false}};
+var busy=false,lastFocus=null;
+function $(s){return document.querySelector(s)}
+function h(tag,props){
+  var e=document.createElement(tag),p=props||{};
+  Object.keys(p).forEach(function(k){var v=p[k];if(v==null||v===false)return;
+    if(k==="class")e.className=v;else if(k==="text")e.textContent=v;
+    else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?"":v)});
+  for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){
+    if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(String(c)))})}
+  return e;
+}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(s,long){if(!s)return"";var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);
+  return d.toLocaleDateString("en-US",long?{weekday:"long",month:"long",day:"numeric"}:{weekday:"short",month:"short",day:"numeric"})}
+function fmtTime(t){if(!t)return"";var p=t.split(":"),hh=+p[0],m=p[1];return (hh%12||12)+":"+m+" "+(hh<12?"AM":"PM")}
+function hasScore(g){return typeof g.us==="number"&&typeof g.them==="number"}
+function outcome(g){return g.us>g.them?"w":g.us<g.them?"l":"t"}
+function player(id){return state.players.filter(function(p){return p.id===id})[0]}
+function sortedPlayers(){return state.players.slice().sort(function(a,b){
+  var x=parseInt(a.num,10),y=parseInt(b.num,10);x=isNaN(x)?999:x;y=isNaN(y)?999:y;
+  return x-y||String(a.name).localeCompare(String(b.name))})}
+function sortedGames(){return state.games.slice().sort(function(a,b){return (a.date+(a.time||"")).localeCompare(b.date+(b.time||""))})}
+function nextGame(){var t=todayISO();return sortedGames().filter(function(g){return !hasScore(g)&&g.date>=t})[0]}
+function lastGame(){var g=sortedGames().filter(hasScore);return g[g.length-1]}
+function tally(){var c={};state.votes.forEach(function(v){if(v.playerId&&player(v.playerId))c[v.playerId]=(c[v.playerId]||0)+1});return c}
+function myVote(){return state.votes.filter(function(v){return v.uid===state.uid})[0]}
+
+var queued=false;
+function render(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;draw()})}
+
+/* ---------- drawing ---------- */
+function draw(){
+  var sw=$("#editswitch");sw.hidden=!state.canEdit;sw.setAttribute("aria-pressed",String(state.edit));
+  sw.textContent=state.edit?"Done editing":"Edit site";$("#editbar").hidden=!(state.canEdit&&state.edit);
+  var ed=state.canEdit&&state.edit;
+  drawHome();drawPlayers(ed);drawSchedule(ed);drawPotm(ed);drawVoting(ed);
+  var st=$("#status");st.textContent=state.err?" · Saving is unavailable in this view.":"";
+}
+function drawHome(){
+  var g=nextGame(),box=$("#nextgame");
+  box.replaceChildren(h("span",{class:"kicker",text:"Next game"}));
+  if(!state.loaded.games){box.append(h("span",{text:"Loading schedule…"}))}
+  else if(!g){box.append(h("span",{class:"vs",text:"No game scheduled"}),h("span",{class:"when",text:"Check back soon."}))}
+  else{box.append(h("span",{class:"vs",text:"Monto vs. "+g.opponent}),
+    h("span",{class:"when",text:fmtDate(g.date)+(g.time?" · "+fmtTime(g.time):" · time to be announced")}),g.where?h("span",{text:g.where}):null,
+    state.canEdit&&state.edit?h("button",{class:"btn small primary",type:"button",style:"justify-self:start;margin-top:.3rem",onclick:function(){gameForm(g)}},"Edit game"):null)}
+  var L=lastGame(),lb=$("#lastgame");lb.replaceChildren();
+  if(!L)return;
+  var o=outcome(L),pm=L.potm?player(L.potm):null;
+  var winner=o==="w"?"Monto win":o==="l"?L.opponent+" win":"Tie game";
+  lb.append(h("div",{class:"last"},
+    h("span",{class:"kicker",text:"Last game · "+fmtDate(L.date)}),
+    h("div",{class:"score"},"Monto "+L.us+" – "+L.them+" ",h("span",{class:"dim",text:L.opponent})),
+    h("div",{class:"potm-line"},h("span",{class:"badge "+o,text:winner}),
+      pm?[h("span",{class:"kicker",text:"Player of the match"}),h("span",{class:"chip",text:"#"+pm.num}),h("strong",{text:pm.name})]
+        :h("span",{class:"kicker",text:"Player of the match: to be announced"})),
+    state.canEdit&&state.edit?h("div",{class:"actions"},h("button",{class:"btn small primary",type:"button",onclick:function(){gameForm(L)}},"Edit this game")):null));
+}
+function drawPlayers(ed){
+  var a=$("#playeractions");a.replaceChildren(ed?h("button",{class:"btn primary small",type:"button",onclick:function(){playerForm(null)}},"Add player"):null);
+  var box=$("#playerlist");box.replaceChildren();
+  if(!state.loaded.players){box.append(h("p",{class:"hint",text:"Loading roster…"}));return}
+  var list=sortedPlayers();
+  if(!list.length){box.className="";box.append(h("div",{class:"empty"},h("p",{text:state.canEdit?"No players yet. Turn on Edit site, then add your first player.":"The roster will show up here soon."}),
+    state.canEdit&&!state.edit?h("button",{class:"btn primary small",type:"button",onclick:function(){state.edit=true;render()}},"Edit site"):null));return}
+  box.className="grid";
+  list.forEach(function(p){box.append(h("button",{class:"card",type:"button",onclick:function(){playerDetail(p)}},
+    h("span",{class:"num",text:"#"+p.num}),h("span",{class:"nm",text:p.name}),h("span",{class:"ps",text:[p.pos,p.height].filter(Boolean).join(" · ")})))});
+}
+function drawSchedule(ed){
+  var a=$("#gameactions");a.replaceChildren(ed?h("button",{class:"btn primary small",type:"button",onclick:function(){gameForm(null)}},"Add game"):null);
+  var box=$("#schedbody");box.replaceChildren();
+  if(!state.loaded.games){box.append(h("p",{class:"hint",text:"Loading schedule…"}));return}
+  var games=sortedGames();
+  if(!games.length){box.append(h("div",{class:"empty"},h("p",{text:state.canEdit?"No games yet. Turn on Edit site, then add one.":"The season schedule will show up here soon."})));return}
+  var nx=nextGame(),t=todayISO();
+  var list=h("div",{class:"games"});
+  games.forEach(function(g){
+    var res;
+    if(hasScore(g)){var o=outcome(g);res=h("span",{class:"badge "+o,text:(o==="w"?"Monto win ":o==="l"?g.opponent+" win ":"Tie ")+g.us+"–"+g.them})}
+    else res=h("span",{class:"badge u",text:g.date<t?"Result needed":"Upcoming"});
+    var pm=g.potm?player(g.potm):null;
+    list.append(h("div",{class:"game"+(nx&&nx.id===g.id?" next":"")},
+      h("div",{class:"gdate"},h("strong",{text:fmtDate(g.date)}),h("span",{class:"sub",text:g.time?fmtTime(g.time):"Time to be announced"})),
+      h("div",{class:"gmain"},h("strong",{text:"Monto vs. "+g.opponent}),g.where?h("span",{class:"sub",text:g.where}):null,
+        pm?h("span",{class:"sub",text:"Player of the match: #"+pm.num+" "+pm.name}):(hasScore(g)?h("span",{class:"sub",text:"Player of the match: not chosen"}):null)),
+      h("div",{class:"gres"},res),
+      ed?h("button",{class:"btn small primary gbtn",type:"button",onclick:function(){gameForm(g)}},"Edit game"):null));
+  });
+  box.append(list);
+}
+function drawPotm(ed){
+  var a=$("#potmactions");a.replaceChildren(ed?h("button",{class:"btn primary small",type:"button",onclick:potmForm},"Choose player of the month"):null);
+  var box=$("#potmbody");box.replaceChildren();
+  if(!state.loaded.settings||!state.loaded.players){box.append(h("p",{class:"hint",text:"Loading…"}));return}
+  var s=state.settings,p=s.potmId?player(s.potmId):null;
+  if(!p){
+    var lead=leader();
+    box.append(h("div",{class:"empty"},h("p",{text:"The player of the month has not been announced yet."}),
+      ed&&lead?h("p",{class:"hint",text:"Vote leader right now: "+lead.p.name+" with "+lead.n+" vote"+(lead.n===1?"":"s")+"."}):null));return}
+  box.append(h("div",{class:"feature"},h("div",{class:"big",text:"#"+p.num}),
+    h("div",{class:"body"},h("span",{class:"kicker",text:s.month||"This month"}),h("h3",{text:p.name}),
+      h("div",{text:[p.pos,p.height].filter(Boolean).join(" · ")}),s.note?h("p",{class:"note",text:s.note}):null)));
+}
+function leader(){var c=tally(),best=null;Object.keys(c).forEach(function(id){if(!best||c[id]>best.n)best={p:player(id),n:c[id]}});return best}
+function drawVoting(ed){
+  var a=$("#voteactions");a.replaceChildren();
+  if(ed&&state.votes.length){
+    var armed=false,b=h("button",{class:"btn small danger",type:"button"},"Start a new month (clear all votes)");
+    b.addEventListener("click",function(){
+      if(!armed){armed=true;b.textContent="Tap again to clear "+state.votes.length+" vote"+(state.votes.length===1?"":"s");setTimeout(function(){armed=false;b.textContent="Start a new month (clear all votes)"},4000);return}
+      clearVotes()});
+    a.append(b);
+  }
+  var box=$("#ballot");box.replaceChildren();
+  var list=sortedPlayers();
+  if(!state.loaded.players){return}
+  if(!list.length){box.append(h("div",{class:"empty"},h("p",{text:"Voting opens once the roster is added."})));return}
+  var c=tally(),max=Math.max.apply(null,[1].concat(Object.keys(c).map(function(k){return c[k]}))),mine=myVote();
+  list.forEach(function(p){
+    var n=c[p.id]||0,sel=mine&&mine.playerId===p.id;
+    box.append(h("button",{class:"vote",type:"button","aria-pressed":String(!!sel),onclick:function(){castVote(p)}},
+      h("span",{class:"fill",style:"width:"+Math.round(n/max*100)+"%"}),
+      h("span",{class:"chip",text:"#"+p.num}),
+      h("span",{class:"nm"},p.name,sel?h("span",{class:"mine",text:"Your vote"}):null),
+      h("span",{class:"ct",text:n})));
+  });
+}
+function setNote(t){$("#votenote").textContent=t}
+
+/* ---------- votes ---------- */
+async function castVote(p){
+  if(!state.uid){setNote("Sign in to claude.ai to vote.");return}
+  var m=myVote();if(m&&m.playerId===p.id)return;
+  if(busy)return;busy=true;
+  try{await state.db.doc("votes/"+state.uid).set({playerId:p.id});setNote("Your vote for "+p.name+" is in. You can change it any time.")}
+  catch(e){setNote("Your vote could not be saved. Voting needs contributor access to this page.")}
+  busy=false;
+}
+async function clearVotes(){
+  if(busy)return;busy=true;
+  try{for(var i=0;i<state.votes.length;i++){await state.db.doc("votes/"+state.votes[i].uid).delete()}setNote("Votes cleared for the new month.")}
+  catch(e){setNote("Could not clear every vote. Try again.")}
+  busy=false;
+}
+
+/* ---------- sheet ---------- */
+function openSheet(node){
+  lastFocus=document.activeElement;
+  var o=$("#overlay");o.replaceChildren(h("div",{class:"sheet-card",role:"dialog","aria-modal":"true"},node));
+  o.hidden=false;document.body.classList.add("lock");
+  var f=o.querySelector("input,select,textarea,button");if(f)f.focus();
+}
+function closeSheet(){var o=$("#overlay");o.hidden=true;o.replaceChildren();document.body.classList.remove("lock");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+$("#overlay").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#overlay").hidden)closeSheet()});
+
+function playerDetail(p){
+  openSheet(h("div",{class:"detail"},h("div",{class:"bignum",text:"#"+p.num}),h("h3",{text:p.name}),
+    h("div",{class:"meta",text:[p.pos,p.height].filter(Boolean).join(" · ")||"Info coming soon"}),
+    p.bio?h("p",{text:p.bio}):null,
+    h("div",{class:"actions"},state.canEdit&&state.edit?h("button",{class:"btn primary",type:"button",onclick:function(){playerForm(p)}},"Edit player"):null,
+      h("span",{class:"spacer"}),h("button",{class:"btn ghost",type:"button",onclick:closeSheet},"Close"))));
+}
+
+function openForm(o){
+  var form=h("form",{class:"form",novalidate:true}),inputs={};
+  function field(f){
+    var id="f-"+f.key,el;
+    if(f.type==="select")el=h("select",{id},f.options.map(function(op){return h("option",{value:op.value,text:op.label})}));
+    else if(f.type==="textarea")el=h("textarea",{id,rows:4,maxlength:f.max||500,placeholder:f.ph});
+    else el=h("input",{id,type:f.type||"text",placeholder:f.ph,maxlength:f.max,inputmode:f.inputmode,min:f.min});
+    el.value=o.values[f.key]==null?"":o.values[f.key];inputs[f.key]=el;
+    return h("div",{class:"field"},h("label",{for:id,text:f.label+(f.required?" (required)":"")}),el,f.hint?h("p",{class:"hint",text:f.hint}):null);
+  }
+  var pairs=o.pairs||{};
+  o.fields.forEach(function(f){if(f.pairWith)return;
+    var mate=o.fields.filter(function(x){return x.pairWith===f.key})[0];
+    form.append(mate?h("div",{class:"row2"},field(f),field(mate)):field(f))});
+  var err=h("p",{class:"err",role:"alert",hidden:true});form.append(err);
+  var acts=h("div",{class:"actions"},h("button",{class:"btn primary",type:"submit"},"Save"),h("button",{class:"btn ghost",type:"button",onclick:closeSheet},"Cancel"));
+  if(o.onDelete){
+    var armed=false,del=h("button",{class:"btn danger",type:"button"},o.deleteLabel||"Delete");
+    del.addEventListener("click",async function(){
+      if(!armed){armed=true;del.textContent="Tap again to delete";setTimeout(function(){armed=false;del.textContent=o.deleteLabel||"Delete"},4000);return}
+      try{await o.onDelete();closeSheet()}catch(e){err.textContent="Could not delete. Only editors can change the site.";err.hidden=false}});
+    acts.append(h("span",{class:"spacer"}),del);
+  }
+  form.append(acts);
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();if(busy)return;err.hidden=true;
+    var v={};Object.keys(inputs).forEach(function(k){v[k]=inputs[k].value});
+    for(var i=0;i<o.fields.length;i++){var f=o.fields[i];if(f.required&&!String(v[f.key]).trim()){err.textContent="Fill in "+f.label.toLowerCase()+".";err.hidden=false;inputs[f.key].focus();return}}
+    busy=true;
+    try{await o.onSave(v);closeSheet()}
+    catch(x){err.textContent=x&&x.local?x.message:"Could not save. Only editors can change the site, and the page needs to be open in Claude.";err.hidden=false}
+    busy=false;
+  });
+  openSheet(h("div",{},h("h3",{text:o.title}),form));
+}
+function localErr(m){return Object.assign(new Error(m),{local:true})}
+
+function playerForm(p){
+  openForm({title:p?"Edit player":"Add player",values:p||{},
+    fields:[{key:"name",label:"Name",required:true,max:60},
+      {key:"num",label:"Jersey number",required:true,max:3,inputmode:"numeric",ph:"7"},
+      {key:"pos",label:"Position",max:30,ph:"Point guard",pairWith:"num"},
+      {key:"height",label:"Height",max:12,ph:"5'11\""},
+      {key:"bio",label:"Info",type:"textarea",max:400,ph:"Years on the team, strengths, a fun fact"}],
+    onSave:async function(v){
+      var data={name:v.name.trim(),num:v.num.trim(),pos:v.pos.trim(),height:v.height.trim(),bio:v.bio.trim()};
+      var ref=p?state.db.doc("players/"+p.id):state.db.collection("players").doc();await ref.set(data)},
+    onDelete:p?async function(){await state.db.doc("players/"+p.id).delete()}:null,deleteLabel:"Delete player"});
+}
+function gameForm(g){
+  var opts=[{value:"",label:"Not chosen yet"}].concat(sortedPlayers().map(function(p){return{value:p.id,label:"#"+p.num+" "+p.name}}));
+  var vals=g?{date:g.date,time:g.time,opponent:g.opponent,where:g.where,us:hasScore(g)?g.us:"",them:hasScore(g)?g.them:"",potm:g.potm}:{where:"Monto Community Gym"};
+  openForm({title:g?"Edit game":"Add game",values:vals,
+    fields:[{key:"date",label:"Date",type:"date",required:true},
+      {key:"time",label:"Time",type:"time",pairWith:"date"},
+      {key:"opponent",label:"Opponent",required:true,max:60,ph:"Riverside"},
+      {key:"where",label:"Where",max:80},
+      {key:"us",label:"Monto score",type:"number",inputmode:"numeric",min:0,hint:"Leave both scores blank until the game is played. The winner is worked out from the scores."},
+      {key:"them",label:"Opponent score",type:"number",inputmode:"numeric",min:0,pairWith:"us"},
+      {key:"potm",label:"Player of the match",type:"select",options:opts}],
+    onSave:async function(v){
+      var a=String(v.us).trim(),b=String(v.them).trim();
+      if((a===""&&b!=="")||(a!==""&&b===""))throw localErr("Enter both scores, or leave both blank.");
+      if((a!==""&&(isNaN(+a)||+a<0))||(b!==""&&(isNaN(+b)||+b<0)))throw localErr("Scores must be zero or higher.");
+      var data={date:v.date,time:v.time,opponent:v.opponent.trim(),where:v.where.trim(),us:a===""?null:Math.round(+a),them:b===""?null:Math.round(+b),potm:v.potm};
+      var ref=g?state.db.doc("games/"+g.id):state.db.collection("games").doc();await ref.set(data)},
+    onDelete:g?async function(){await state.db.doc("games/"+g.id).delete()}:null,deleteLabel:"Delete game"});
+}
+function potmForm(){
+  var s=state.settings,opts=[{value:"",label:"Not announced yet"}].concat(sortedPlayers().map(function(p){return{value:p.id,label:"#"+p.num+" "+p.name}}));
+  var lead=leader();
+  openForm({title:"Player of the month",values:{potmId:s.potmId,month:s.month,note:s.note},
+    fields:[{key:"potmId",label:"Player",type:"select",options:opts,hint:lead?"Vote leader right now: "+lead.p.name+" ("+lead.n+").":"No votes yet."},
+      {key:"month",label:"Month",max:30,ph:"December 2026"},
+      {key:"note",label:"Why they earned it",type:"textarea",max:300}],
+    onSave:async function(v){await state.db.doc("settings/main").set({potmId:v.potmId,month:v.month.trim(),note:v.note.trim()})}});
+}
+
+$("#editswitch").addEventListener("click",function(){state.edit=!state.edit;render()});
+
+/* ---------- boot ---------- */
+async function boot(){
+  draw();
+  var c=window.claude;
+  if(!c||!c.use){state.err="nodb";["players","games","settings","votes"].forEach(function(k){state.loaded[k]=true});render();return}
+  var db=await c.use("db"),user=await c.use("user");
+  if(!db){state.err="nodb";["players","games","settings","votes"].forEach(function(k){state.loaded[k]=true});render();return}
+  state.db=db;
+  try{state.uid=user?await user.id():null}catch(e){}
+  try{state.canEdit=user?!!(await user.canEdit()):false}catch(e){}
+  var timer=setTimeout(function(){$("#status").textContent=" · Still loading. The data may be out of date."},10000);
+  function sub(q,key,fn){return q.onSnapshot(function(s){fn(s);state.loaded[key]=true;if(!s.metadata.fromCache)clearTimeout(timer);render()},
+    function(e){state.loaded[key]=true;state.err=e.code;clearTimeout(timer);render()})}
+  sub(db.collection("players"),"players",function(s){state.players=s.docs.map(function(d){return Object.assign({id:d.id},d.data())})});
+  sub(db.collection("games"),"games",function(s){state.games=s.docs.map(function(d){return Object.assign({id:d.id},d.data())})});
+  sub(db.doc("settings/main"),"settings",function(s){state.settings=s.exists?Object.assign({},s.data()):{}});
+  sub(db.collection("votes"),"votes",function(s){state.votes=s.docs.map(function(d){return Object.assign({uid:d.id},d.data())})});
+  render();
+}
+boot();
+})();
+</script>
+</body></html>
